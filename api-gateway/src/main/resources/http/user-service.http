@@ -8,12 +8,46 @@ Content-Type: application/json
   "name" : "Test User"
 }
 
+### User Signup2
+POST http://localhost:8000/api/v1/users/signup
+Content-Type: application/json
+
+{
+  "email" : "test2@example.com",
+  "password" : "password123",
+  "name" : "Test User2"
+}
+
+### User Signup3
+POST http://localhost:8000/api/v1/users/signup
+Content-Type: application/json
+
+{
+  "email" : "test3@example.com",
+  "password" : "password123",
+  "name" : "Test User3"
+}
+
+
 ### User Login
 POST http://localhost:8000/api/v1/users/login
 Content-Type: application/json
 
 {
   "email" : "test@example.com",
+  "password" : "password123"
+}
+
+> {%
+    client.global.set("auth_token", response.body.token);
+%}
+
+### User Login
+POST http://localhost:8000/api/v1/users/login
+Content-Type: application/json
+
+{
+  "email" : "test3@example.com",
   "password" : "password123"
 }
 
@@ -28,6 +62,7 @@ Content-Type: application/json
 {
   "token" : "{{auth_token}}"
 }
+
 
 ### Get User Profile (Protected)
 GET http://localhost:8000/api/v1/users/me
