@@ -24,7 +24,9 @@ public class UserLoginHistory {
     @JsonBackReference
     private User user;
 
-    @Column(name = "login_time", columnDefinition =  "DATETIME DEFAULT CURRENT_TIMESTAMP")
+    @Column(name = "login_time",
+//            columnDefinition =  "DATETIME DEFAULT CURRENT_TIMESTAMP"
+            columnDefinition =  "TIMESTAMP DEFAULT CURRENT_TIMESTAMP")
     private LocalDateTime loginTime;
 
     @Column(name = "ip_address", length = 45)
